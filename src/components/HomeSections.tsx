@@ -540,17 +540,17 @@ export const AvailableOn = () => {
 
 /* ── Careers call-out ── */
 export const CareersCallout = () => (
-  <section aria-labelledby="careers-title" className="px-6 md:px-14 xl:px-20 py-24 md:py-28">
+  <section aria-labelledby="careers-title" className="px-6 md:px-14 xl:px-20 pt-24 md:pt-28">
     <div className="max-w-6xl mx-auto rounded-[2rem] md:rounded-[3rem] bg-orange-100 px-6 py-14 md:px-16 md:py-20 text-center">
       <h2
         id="careers-title"
         className="mx-auto max-w-2xl text-[2.2rem] md:text-[3.2rem] font-semibold leading-[1.05] text-orange-900 [overflow-wrap:break-word]"
         style={{ fontFamily: "var(--font-display)" }}
       >
-        Want to join us on this mission?
+        Explore careers with us.
       </h2>
       <Link to="/careers" className={`${pill} mt-8 ${focusRing}`}>
-        Explore opportunities
+        See open roles
         <ArrowRight className="w-4 h-4 motion-safe:transition-transform group-hover:translate-x-1" />
       </Link>
     </div>

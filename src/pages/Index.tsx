@@ -423,6 +423,10 @@ const Index = () => {
       {/* ── Our journey (About teaser) ── */}
       <JourneyTeaser />
 
+      {/* ── Explore careers, then where to buy, then the map ── */}
+      <CareersCallout />
+      <AvailableOn />
+
       {/* ── Kitchen location ── */}
       <section className="px-6 md:px-14 xl:px-20 py-24 md:py-28">
         <div className="max-w-7xl mx-auto grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 md:gap-14 md:items-stretch">
@@ -465,10 +469,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      {/* ── Available on, then careers ── */}
-      <AvailableOn />
-      <CareersCallout />
 
       <SimpleFooter />
     </div>

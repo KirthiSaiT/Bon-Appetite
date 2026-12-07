@@ -3,6 +3,7 @@
  * Ready to eat  -> the Cafe: hot food, delivery apps, catering.
  */
 import { Link } from "react-router-dom";
+import { ShopBanner } from "@/components/HomeSections";
 import { ArrowRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import { SimpleFooter } from "@/components/Footer";
@@ -74,6 +75,13 @@ const Cafe = () => (
             </li>
           ))}
         </ul>
+
+        <div className="mt-12 md:mt-16">
+          <ShopBanner
+            src="/designs/banner-handmade-with-love-light.webp"
+            alt="Bon Appetit Café, handmade with love: artisanal, beetroot and spinach pasta packs beside a plate of mushroom tagliatelle. Premium quality, 100% veg, made with love. Available on Amazon, Flipkart and Meesho. Shop now."
+          />
+        </div>
       </div>
     </main>
 

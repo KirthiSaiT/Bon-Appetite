@@ -27,17 +27,16 @@ import {
   Flyer,
   JourneyTeaser,
   MomentsSlot,
-  NutritionSlot,
+  HandmadePasta,
+  NutritionFacts,
   PastaPacks,
   ProductShowcase,
-  SHOW_PLACEHOLDERS,
 } from "@/components/HomeSections";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600";
 
 
-const ribbon = ["Handmade daily", "No preservatives", "5 natural flavours", "Ready in 5 minutes", "Made in Hyderabad"];
 
 // The six things we make, each shown by its own logo artwork (pure-white backgrounds, so they sit cleanly on white)
 const stars: { name: string; image: string; to: string; badge?: string }[] = [
@@ -150,38 +149,8 @@ const Index = () => {
       {/* ── Main flyer ── */}
       <Flyer />
 
-      {/* ── What is handmade pasta? (copy to come) ── */}
-      <section className="px-6 md:px-14 xl:px-20 pt-24 md:pt-32">
-        <div className="max-w-4xl mx-auto relative">
-          <figure className="hidden sm:block absolute -top-14 -right-4 md:-right-10 w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-[8px] border-white shadow-md z-10 bg-white">
-            <img src="/drypasta.webp" alt="" className="w-full h-full object-contain p-3" />
-          </figure>
-          <div className="rounded-2xl overflow-hidden bg-orange-100">
-            <div className="px-7 sm:px-12 pt-12 pb-10 sm:pr-44 md:pr-52">
-              <h2
-                className="text-[2.2rem] md:text-[3rem] font-semibold text-orange-800 leading-[1.05]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                What is handmade pasta?
-              </h2>
-              {SHOW_PLACEHOLDERS && <p className="mt-5 text-stone-500 max-w-xl">Content coming soon.</p>}
-            </div>
-            <div className="bg-orange-600 overflow-hidden py-3" aria-hidden="true">
-              <div className="marquee-track">
-                {[0, 1].map((copy) => (
-                  <span key={copy} className="flex shrink-0">
-                    {ribbon.concat(ribbon).map((r, i) => (
-                      <span key={i} className="px-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-white whitespace-nowrap">
-                        • {r}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── What is handmade pasta? (designer's card; links to our story) ── */}
+      <HandmadePasta />
 
       {/* ── Our stars ── */}
       {/* Spotlight index: big names on one side, the logo of the one you point at on the other (phones: plain rows with a small logo) */}
@@ -256,8 +225,8 @@ const Index = () => {
       {/* ── The three packs, with size picker and Add to Cart ── */}
       <PastaPacks />
 
-      {/* ── Slots for the nutrition section and featured moments ── */}
-      <NutritionSlot />
+      {/* ── Nutrition per serving, and the slot for featured moments ── */}
+      <NutritionFacts />
       <MomentsSlot />
 
       {/* ── Making of our pasta: full-bleed band in the picture's own paper colour, so the picture has no edges ── */}

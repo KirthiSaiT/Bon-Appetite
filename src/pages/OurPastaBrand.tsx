@@ -4,6 +4,7 @@ import { SimpleFooter } from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { ShoppingBag, ArrowRight, Handshake } from "lucide-react";
 import PackOrder from "@/components/PackOrder";
+import { NutritionFacts } from "@/components/HomeSections";
 
 const products = [
   {
@@ -86,6 +87,10 @@ const OurPastaBrand = () => (
         />
       </div>
     </section>
+
+    {/* ── Nutrition: the designer's "How pasta stacks up" table ── */}
+    <NutritionFacts variant="stacks" />
+    <div className="h-16 md:h-24" aria-hidden="true" />
 
     {/* ── Natural colours photo band ── */}
     <section className="relative">

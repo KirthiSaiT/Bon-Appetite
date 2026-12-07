@@ -2,7 +2,7 @@
  * The old values and mission sections were removed to cut the extra information. */
 import Navigation from "@/components/Navigation";
 import { SimpleFooter } from "@/components/Footer";
-import { PhotoCollage } from "@/components/HomeSections";
+import { HandmadePasta, PhotoCollage } from "@/components/HomeSections";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
@@ -32,6 +32,9 @@ const About = () => (
           <PhotoCollage />
         </div>
       </section>
+
+      {/* ── What is handmade pasta? (designer's long version) ── */}
+      <HandmadePasta version="long" />
 
       {/* ── Journey ── */}
       <section aria-labelledby="journey-title" className="px-6 md:px-14 xl:px-20 py-24 md:py-28">

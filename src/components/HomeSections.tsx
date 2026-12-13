@@ -330,6 +330,18 @@ const moments: { src: string; alt: string; caption: string; pos?: string }[] = [
     caption: "Showing our handmade pasta to Telangana Chief Minister Revanth Reddy.",
     pos: "50% 40%",
   },
+  {
+    src: "/moments/school-event-catering.webp",
+    alt: "Guests helping themselves to Bon Appetit snacks at a school event we catered",
+    caption: "Catering the Dibber school event.",
+    pos: "50% 55%",
+  },
+  {
+    src: "/moments/team-delivery.webp",
+    alt: "Three members of the Bon Appetit team in branded caps, holding an order bag",
+    caption: "Our team, out on a delivery.",
+    pos: "50% 30%",
+  },
 ];
 
 export const BestMoments = () => (

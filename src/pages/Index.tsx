@@ -38,12 +38,12 @@ const focusRing =
 // The six things we make, shown as tall cards in a sliding row.
 // `photo: false` = logo artwork (shown whole on the tinted card); swap in a portrait photo and set `photo: true` to fill the card.
 const stars: { name: string; image: string; to: string; tint: string; photo?: boolean; badge?: string }[] = [
-  { name: "Fresh Pasta", image: "/freshpasta.webp", to: "/fresh-pasta", tint: "bg-orange-100", badge: "Made to order" },
-  { name: "Dry Pasta", image: "/drypasta.webp", to: "/our-pasta-brand", tint: "bg-amber-100" },
-  { name: "Seasonal Sauces", image: "/seaonal.webp", to: "/seasonal-sauces", tint: "bg-lime-100" },
-  { name: "Cooked Pasta", image: "/cooked.webp", to: "/cooked-pasta", tint: "bg-red-100" },
+  { name: "Fresh Pasta", image: "/stars/fresh-pasta.webp", photo: true, to: "/fresh-pasta", tint: "bg-orange-100", badge: "Made to order" },
+  { name: "Dry Pasta", image: "/stars/dry-pasta.webp", photo: true, to: "/our-pasta-brand", tint: "bg-amber-100" },
+  { name: "Seasonal Sauces", image: "/stars/sauce.webp", photo: true, to: "/seasonal-sauces", tint: "bg-lime-100" },
+  { name: "Cooked Pasta", image: "/stars/cooked-pasta.webp", photo: true, to: "/cooked-pasta", tint: "bg-red-100" },
   { name: "Dessert Platters", image: "/dessertplatter.webp", to: "/dessert-platters", tint: "bg-rose-100" },
-  { name: "Pasta Workshops", image: "/pastaworkshop.webp", to: "/pasta-workshops", tint: "bg-stone-200" },
+  { name: "Pasta Workshops", image: "/stars/workshop.webp", photo: true, to: "/pasta-workshops", tint: "bg-stone-200" },
 ];
 
 const cookSteps: { text: string; icon: LucideIcon }[] = [

@@ -1,6 +1,5 @@
 /* Homepage sections added in the restructure.
  * Flyer · product showcase · nutrition + featured-moments slots · journey (About) teaser · Available On · Careers call-out.
- * Slots for content that is still being designed render a quiet placeholder; set SHOW_PLACEHOLDERS to false to hide them.
  */
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -8,7 +7,6 @@ import { ArrowRight, Facebook, Instagram, Pause, Play } from "lucide-react";
 import { useSiteSettings } from "@/hooks/use-cafe-data";
 import PackOrder from "@/components/PackOrder";
 
-export const SHOW_PLACEHOLDERS = true;
 
 /** Where the banners' "Shop Now" goes: the page for our pasta packs. */
 export const SHOP_LINK = "/our-pasta-brand";
@@ -26,9 +24,9 @@ const imageFocus = "focus-visible:outline-none focus-visible:ring-4 focus-visibl
 /* ── Main banners: the designer's flyers in a slow carousel (like Hello Tempayy's hero) ── */
 const banners = [
   {
-    src: "/designs/banner-our-pastas.jpg",
-    w: 1600,
-    h: 900,
+    src: "/designs/banner-our-pastas.webp",
+    w: 1774,
+    h: 887,
     alt: "Bon Appetit Café, our pastas: artisanal, fresh, delicious. Plain, beetroot and spinach pasta packs. Premium quality, 100% veg, made with love. Available on Amazon, Flipkart and Meesho. Shop now.",
   },
   {
@@ -55,7 +53,7 @@ export const Flyer = () => {
     <section aria-roledescription="carousel" aria-label="Bon Appetit pasta" className="bg-stone-50">
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6 md:pt-8 pb-6 md:pb-8">
         <div
-          className="relative aspect-[16/9] overflow-hidden rounded-[1.25rem] md:rounded-[2.5rem] bg-[#fbecc9]"
+          className="relative aspect-[16/9] overflow-hidden rounded-[1.25rem] md:rounded-[2.5rem] bg-gradient-to-b from-[#feeac1] to-[#fee5b6]"
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
           onFocus={() => setHovering(true)}
@@ -78,7 +76,7 @@ export const Flyer = () => {
                 height={b.h}
                 loading={i === 0 ? "eager" : "lazy"}
                 decoding="async"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </Link>
           ))}
@@ -323,32 +321,61 @@ export const ProductShowcase = () => (
   </section>
 );
 
-/* ── Slots for material still being made ── */
-const Slot = ({ className = "", children }: { className?: string; children: React.ReactNode }) => (
-  <div
-    className={`flex items-center justify-center rounded-3xl border-2 border-dashed border-stone-300 bg-stone-50 px-4 text-center text-stone-500 ${className}`}
-  >
-    {children}
-  </div>
-);
+/* ── Our best moments ──
+ * Add a photo to public/moments/ and a line here; one photo shows as a wide feature, two or more as a grid. */
+const moments: { src: string; alt: string; caption: string; pos?: string }[] = [
+  {
+    src: "/moments/with-cm-revanth-reddy.webp",
+    alt: "Telangana Chief Minister Revanth Reddy visiting the Bon Appetit stall, where our founder shows our handmade pasta",
+    caption: "Showing our handmade pasta to Telangana Chief Minister Revanth Reddy.",
+    pos: "50% 40%",
+  },
+];
 
-export const MomentsSlot = () =>
-  SHOW_PLACEHOLDERS ? (
-    <section aria-labelledby="moments-title" className="px-6 md:px-14 xl:px-20 pt-24 md:pt-28">
-      <div className="max-w-6xl mx-auto">
-        <h2 id="moments-title" className={`text-[2.2rem] md:text-[3rem] ${heading}`} style={{ fontFamily: "var(--font-display)" }}>
-          Our best moments.
-        </h2>
-        <ul className="mt-8 grid sm:grid-cols-3 gap-4 md:gap-6">
-          {[1, 2, 3].map((n) => (
-            <li key={n} className="min-w-0">
-              <Slot className="aspect-[4/3]">Photo and caption {n}</Slot>
+export const BestMoments = () => (
+  <section aria-labelledby="moments-title" className="px-6 md:px-14 xl:px-20 pt-24 md:pt-28">
+    <div className="max-w-6xl mx-auto">
+      <h2 id="moments-title" className={`text-[2.2rem] md:text-[3rem] ${heading}`} style={{ fontFamily: "var(--font-display)" }}>
+        Our best <span className="text-orange-600">moments.</span>
+      </h2>
+      {moments.length === 1 ? (
+        <figure className="mt-8 grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] bg-orange-50">
+          <img
+            src={moments[0].src}
+            alt={moments[0].alt}
+            loading="lazy"
+            decoding="async"
+            style={{ objectPosition: moments[0].pos }}
+            className="w-full h-full aspect-[4/3] md:aspect-auto md:min-h-[22rem] object-cover"
+          />
+          <figcaption className="flex items-center p-6 md:p-12">
+            <p className="text-2xl md:text-[2rem] font-semibold leading-snug text-stone-900" style={{ fontFamily: "var(--font-display)" }}>
+              {moments[0].caption}
+            </p>
+          </figcaption>
+        </figure>
+      ) : (
+        <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {moments.map((m) => (
+            <li key={m.src} className="min-w-0">
+              <figure>
+                <img
+                  src={m.src}
+                  alt={m.alt}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: m.pos }}
+                  className="w-full aspect-[4/3] rounded-3xl object-cover"
+                />
+                <figcaption className="mt-3 text-stone-700">{m.caption}</figcaption>
+              </figure>
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  ) : null;
+      )}
+    </div>
+  </section>
+);
 
 /* ── Photo collage: three photos from the client's shoot, tilted and overlapping. ── */
 export const collagePhotos = [
@@ -427,36 +454,9 @@ export const PastaPacks = () => (
   </section>
 );
 
-/* ── Available on: real brand logos ──
- * Logos for Zomato, Swiggy and Amazon come from Admin → Cafe (logo + link per app).
- * Others: put the file at public/logos/<id>.svg (or .png) and it shows; until then the name is shown. */
-type Platform = { id: string; name: string; href?: string; logo?: string };
-
-const PlatformMark = ({ p }: { p: Platform }) => {
-  const [failed, setFailed] = useState(false);
-  const mark =
-    p.logo && !failed ? (
-      <img src={p.logo} alt={p.name} onError={() => setFailed(true)} className="h-9 md:h-11 w-auto max-w-[8.5rem] object-contain" />
-    ) : (
-      <span className="text-xl md:text-2xl font-semibold text-stone-800" style={{ fontFamily: "var(--font-display)" }}>
-        {p.name}
-      </span>
-    );
-  return p.href ? (
-    <a
-      href={p.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Buy on ${p.name}`}
-      className={`flex h-16 items-center justify-center rounded-2xl border border-stone-200 bg-white px-6 transition-colors hover:border-orange-600 ${focusRing}`}
-    >
-      {mark}
-    </a>
-  ) : (
-    <div className="flex h-16 items-center justify-center rounded-2xl border border-stone-200 bg-white px-6">{mark}</div>
-  );
-};
-
+/* ── Available on ──
+ * Shops: the designer's logo strip with clickable areas over each logo.
+ * Cooked food: a matching strip with the Zomato and Swiggy wordmarks; links come from Admin → Cafe. */
 const socials = [
   { name: "Instagram", href: "https://www.instagram.com/bonappetitcafe_hyd", icon: Instagram },
   { name: "Facebook", href: "https://www.facebook.com/bonappetitcafe", icon: Facebook },
@@ -474,12 +474,30 @@ const storeHome: Record<string, string> = {
   meesho: "https://www.meesho.com",
 };
 
+const foodApps = [
+  { id: "zomato", name: "Zomato", home: "https://www.zomato.com" },
+  { id: "swiggy", name: "Swiggy", home: "https://www.swiggy.com" },
+] as const;
+
+/* Wordmarks drawn in each brand's colour, sized to sit like the logos in the shop strip. */
+const FoodAppMark = ({ id }: { id: (typeof foodApps)[number]["id"] }) =>
+  id === "zomato" ? (
+    <span className="text-[1.55rem] sm:text-[2.6rem] md:text-[4.2rem] font-black italic lowercase tracking-tight leading-none text-[#E23744]" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
+      zomato
+    </span>
+  ) : (
+    <span className="inline-flex items-center gap-1.5 md:gap-3 text-[#FC8019]">
+      <svg viewBox="0 0 24 32" aria-hidden="true" className="h-6 sm:h-10 md:h-16 w-auto fill-current">
+        <path d="M12 0C5.4 0 0 5.2 0 11.7c0 7.9 9.6 18.4 10.6 19.5.8.9 2 .9 2.8 0C14.4 30.1 24 19.6 24 11.7 24 5.2 18.6 0 12 0Zm0 16.4a4.9 4.9 0 1 1 0-9.8 4.9 4.9 0 0 1 0 9.8Z" />
+      </svg>
+      <span className="text-[1.5rem] sm:text-[2.5rem] md:text-[4rem] font-extrabold tracking-tight leading-none" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
+        Swiggy
+      </span>
+    </span>
+  );
+
 export const AvailableOn = () => {
   const { get } = useSiteSettings();
-  // Cooked-food apps appear only once the admin has added their links.
-  const cafeApps: Platform[] = (["zomato", "swiggy"] as const)
-    .map((id) => ({ id, name: id[0].toUpperCase() + id.slice(1), href: get(`cafe.${id}_url`) || undefined, logo: get(`cafe.${id}_logo`) || undefined }))
-    .filter((a) => a.href);
 
   return (
     <section aria-labelledby="available-title" className="px-4 md:px-14 xl:px-20 pt-24 md:pt-28">
@@ -502,18 +520,23 @@ export const AvailableOn = () => {
           ))}
         </div>
 
-        {cafeApps.length > 0 && (
-          <>
-            <p className="mt-8 px-2 md:px-0 text-stone-600">Order our cooked food on</p>
-            <ul className="mt-3 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-              {cafeApps.map((p) => (
-                <li key={p.id} className="min-w-0">
-                  <PlatformMark p={p} />
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+        <h3 className="mt-10 md:mt-12 px-2 md:px-0 text-lg md:text-xl font-semibold text-stone-900">Order our cooked food on</h3>
+        <ul className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center rounded-[1.25rem] md:rounded-[2rem] bg-[#fdeac1] px-2 md:px-10 py-8 md:py-14">
+          {foodApps.map((a, i) => (
+            <li key={a.id} className={`min-w-0 flex justify-center ${i === 1 ? "col-start-3" : ""}`}>
+              <a
+                href={get(`cafe.${a.id}_url`) || a.home}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Order on ${a.name}`}
+                className={`flex items-center justify-center rounded-2xl px-2 md:px-8 py-3 md:py-4 motion-safe:transition-colors hover:bg-orange-600/10 ${imageFocus}`}
+              >
+                <FoodAppMark id={a.id} />
+              </a>
+            </li>
+          ))}
+          <li aria-hidden="true" className="col-start-2 row-start-1 h-12 md:h-24 w-[3px] mx-1 md:mx-0 rounded-full bg-[#aa5a13]" />
+        </ul>
 
         <div className="mt-10 px-2 md:px-0 flex items-center gap-4">
           <p className="text-stone-600">Follow us</p>

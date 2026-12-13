@@ -1,4 +1,4 @@
-/* Hallmark · redesign · macrostructure: Logo Spotlight (free-standing full-colour logos, the open one enlarged → one section at a time → paged fresh pasta list)
+/* Hallmark · redesign · macrostructure: Logo Spotlight (free-standing full-colour logos, the open one enlarged → one section at a time → order hot food / services)
  * theme: custom (project tokens · Cormorant Garamond + DM Sans · orange accent · --menu-* cream/olive/rust from the printed menu card)
  * enrichment: supplied logo artwork + kitchen photos + supplied "Making of our pasta" / "Goodness without guilt" panels
  * pass 3 (cleaner): labelled picker · one-line chapter heads · order = two side-by-side cards (from us / delivery apps)
@@ -14,15 +14,13 @@ import { toast } from "sonner";
 import { ArrowRight, ArrowUpRight, Expand, Loader2, Phone, X } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import { SimpleFooter } from "@/components/Footer";
-import { useCart } from "@/context/CartContext";
-import { OrderList, OrderRow, cafeMenus, focusRing } from "@/components/OrderSheet";
+import { cafeMenus, focusRing } from "@/components/OrderSheet";
 import { MenuCardDialog } from "@/components/CafeMenu";
-import { CafePasta, DELIVERY_APPS, lines, useCafePastas, useSiteSettings } from "@/hooks/use-cafe-data";
+import { DELIVERY_APPS, useSiteSettings } from "@/hooks/use-cafe-data";
 
-type ChapterId = "pasta" | "order" | "services";
+type ChapterId = "order" | "services";
 
 const chapters: { id: ChapterId; label: string; line: string; logo: string; alt: string }[] = [
-  { id: "pasta", label: "Fresh Pasta", line: "Handmade packs, each with its price and a recipe", logo: "/freshpasta.webp", alt: "Fresh Pasta" },
   { id: "order", label: "Order Hot Food", line: "Hot plates on Zomato and Swiggy", logo: "/readytoeat.webp", alt: "Ready to eat" },
   { id: "services", label: "Services", line: "Catering and corporate workshops", logo: "/services.webp", alt: "Services" },
 ];
@@ -44,89 +42,6 @@ const ChapterHead = ({ id, title, children }: { id: string; title: string; child
     {children && <p className="mt-3 max-w-xl text-lg text-stone-600">{children}</p>}
   </div>
 );
-
-/* ── Fresh pasta: price, Order, Recipe dropdown on every card ── */
-
-const CafePastaCard = ({ pasta, index }: { pasta: CafePasta; index: number }) => {
-  const { addToCart } = useCart();
-  const ingredients = lines(pasta.recipe_ingredients);
-  const steps = lines(pasta.recipe_steps);
-  const hasRecipe = ingredients.length > 0 || steps.length > 0;
-
-  return (
-    <OrderRow
-      index={index}
-      image={pasta.image === "/freshpasta.webp" ? undefined : pasta.image}
-      fallbackImage="/freshpasta.webp"
-      name={pasta.name}
-      description={pasta.description ?? ""}
-      tint=""
-      price={pasta.price}
-      priceNote={pasta.price_note ?? ""}
-      recipe={hasRecipe ? { title: pasta.recipe_title || `How to cook ${pasta.name}`, ingredients, steps } : null}
-      onAdd={() => {
-        addToCart({
-          id: `cafe-${pasta.id}`,
-          name: `${pasta.name}${pasta.price_note ? ` (${pasta.price_note})` : ""}`,
-          price: pasta.price,
-          image: pasta.image,
-        });
-        toast.success(`${pasta.name} added to your cart`);
-      }}
-    />
-  );
-};
-
-const PastaChapter = () => {
-  const { data: pastas = [], isLoading } = useCafePastas();
-  return (
-    <section id="cafe-pasta" aria-labelledby="cafe-pasta-title" className="scroll-mt-24 border-t border-stone-200">
-      <div className={wrap}>
-        <ChapterHead id="cafe-pasta-title" title="Fresh pasta.">Rolled by hand when you order.</ChapterHead>
-
-        {isLoading ? (
-          <p className="flex items-center gap-2 text-stone-500 text-sm"><Loader2 className="w-4 h-4 animate-spin" /> Loading the menu…</p>
-        ) : pastas.length === 0 ? (
-          <p className="text-stone-600 bg-stone-50 rounded-2xl p-6">Our fresh pasta menu is being updated. Check back soon.</p>
-        ) : (
-          // Paged 4 at a time; the pager stays visible so it's ready as more pastas are added in Admin → Cafe
-          <OrderList noun="pastas">
-            {pastas.map((p, i) => <CafePastaCard key={p.id} pasta={p} index={i + 1} />)}
-          </OrderList>
-        )}
-
-        {/* The full cafe menu, each section shown by its own logo */}
-        <h3 className="mt-16 md:mt-20 text-2xl md:text-[2rem] font-semibold text-stone-900" style={{ fontFamily: "var(--font-display)" }}>
-          More from the menu
-        </h3>
-        <ul className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-          {cafeMenus.map((m) => (
-            <li key={m.path} className="min-w-0">
-              <Link
-                to={m.path}
-                className={`group flex h-full flex-col rounded-3xl border border-stone-200 bg-white p-3 md:p-4 transition-colors hover:border-orange-600 active:translate-y-px ${focusRing}`}
-              >
-                <span className="block aspect-square w-full overflow-hidden rounded-2xl">
-                  <img
-                    src={m.logo}
-                    alt={m.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain scale-[1.25] will-change-transform motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:scale-[1.32]"
-                  />
-                </span>
-                <span className="mt-2 flex items-center justify-between gap-2 px-1 text-sm font-semibold text-stone-800 group-hover:text-orange-700">
-                  <span className="min-w-0 truncate">{m.name}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-};
 
 /* ── Order from the cafe: two plain choices, side by side ── */
 
@@ -208,6 +123,35 @@ const OrderChapter = () => {
             </button>
           </article>
         </div>
+
+        {/* The rest of the cafe menu, each section shown by its own logo (fresh pasta lives under Ready to cook) */}
+        <h3 className="mt-16 md:mt-20 text-2xl md:text-[2rem] font-semibold text-stone-900" style={{ fontFamily: "var(--font-display)" }}>
+          More from the menu
+        </h3>
+        <ul className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
+          {cafeMenus.filter((m) => m.path !== "/fresh-pasta").map((m) => (
+            <li key={m.path} className="min-w-0">
+              <Link
+                to={m.path}
+                className={`group flex h-full flex-col rounded-3xl border border-stone-200 bg-white p-3 md:p-4 transition-colors hover:border-orange-600 active:translate-y-px ${focusRing}`}
+              >
+                <span className="block aspect-square w-full overflow-hidden rounded-2xl">
+                  <img
+                    src={m.logo}
+                    alt={m.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain scale-[1.25] will-change-transform motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:scale-[1.32]"
+                  />
+                </span>
+                <span className="mt-2 flex items-center justify-between gap-2 px-1 text-sm font-semibold text-stone-800 group-hover:text-orange-700">
+                  <span className="min-w-0 truncate">{m.name}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
       <MenuCardDialog open={menuOpen} onOpenChange={setMenuOpen} />
     </section>
@@ -364,7 +308,7 @@ const Products = () => {
   // Switch section; ?tab= keeps old links (/products?tab=order) working
   const show = (i: number, scroll = false) => {
     const c = chapters[(i + chapters.length) % chapters.length];
-    setParams(c.id === "pasta" ? {} : { tab: c.id }, { replace: true });
+    setParams(c.id === "order" ? {} : { tab: c.id }, { replace: true });
     if (scroll) document.getElementById("cafe-picker")?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
   };
 
@@ -380,14 +324,14 @@ const Products = () => {
           The <span className="text-orange-600">Cafe.</span>
         </h1>
         <p className="mt-4 max-w-xl mx-auto text-center text-lg leading-relaxed text-stone-600">
-          Take home fresh pasta, order a hot plate, or book us for your event.
+          Order a hot plate, or book us for your event.
         </p>
 
         {/* Spotlight picker: the logos stand free on the page (no boxes, no rings), all in full colour.
             The open one is a touch larger with an orange track under it. Only transform animates
             (no filters, no blend modes), so the page scrolls smoothly past it. */}
         <nav id="cafe-picker" aria-label="Cafe sections" className="mt-8 md:mt-12 scroll-mt-20">
-          <div role="tablist" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] border-b border-stone-200">
+          <div role="tablist" className="mx-auto max-w-2xl grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] border-b border-stone-200">
             {chapters.map((c, i) => {
               const selected = i === activeIndex;
               return (
@@ -443,7 +387,6 @@ const Products = () => {
         aria-labelledby={`tab-${active.id}`}
         className="min-h-[70vh] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
       >
-        {active.id === "pasta" && <PastaChapter />}
         {active.id === "order" && <OrderChapter />}
         {active.id === "services" && <ServicesChapter onCatering={() => setCatering(true)} />}
       </main>

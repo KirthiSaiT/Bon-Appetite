@@ -78,7 +78,7 @@ const Cafe = () => (
 
         <div className="mt-12 md:mt-16">
           <ShopBanner
-            src="/designs/banner-handmade-with-love-light.webp"
+            src="/designs/banner-handmade-with-love.webp"
             alt="Bon Appetit Café, handmade with love: artisanal, beetroot and spinach pasta packs beside a plate of mushroom tagliatelle. Premium quality, 100% veg, made with love. Available on Amazon, Flipkart and Meesho. Shop now."
           />
         </div>

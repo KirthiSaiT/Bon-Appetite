@@ -1,21 +1,18 @@
 /* Hallmark · study → rebuild · genre: editorial · macrostructure: Shelf Stack · theme: custom (project tokens)
  * tone: warm editorial · anchor hue: warm orange · nav: shared · footer: shared (Ft2)
  * section rhythm studied from a reference D2C food home page; type, colour and copy are Bon Appetit's own
- * sections: banner hero + retail band · "what is" card + ribbon · our stars spotlight index (names left, logo preview right) · menu · callout diagram · taped notes rail · kitchen map
+ * sections: banner hero + retail band · "what is" card + ribbon · our stars sliding row of tall cards · menu · callout diagram · taped notes rail · kitchen map
  * pre-emit critique: P4 H5 E4 S5 R4 V5
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  Ban,
   ChevronLeft,
   ChevronRight,
   CookingPot,
   Flame,
-  Leaf,
   MapPin,
-  Sparkles,
   Timer,
   type LucideIcon,
 } from "lucide-react";
@@ -26,7 +23,7 @@ import {
   CareersCallout,
   Flyer,
   JourneyTeaser,
-  MomentsSlot,
+  BestMoments,
   HandmadePasta,
   NutritionFacts,
   PastaPacks,
@@ -38,20 +35,15 @@ const focusRing =
 
 
 
-// The six things we make, each shown by its own logo artwork (pure-white backgrounds, so they sit cleanly on white)
-const stars: { name: string; image: string; to: string; badge?: string }[] = [
-  { name: "Fresh Pasta", image: "/freshpasta.webp", to: "/fresh-pasta", badge: "Made to order" },
-  { name: "Dry Pasta", image: "/drypasta.webp", to: "/our-pasta-brand" },
-  { name: "Seasonal Sauces", image: "/seaonal.webp", to: "/seasonal-sauces" },
-  { name: "Cooked Pasta", image: "/cooked.webp", to: "/cooked-pasta" },
-  { name: "Dessert Platters", image: "/dessertplatter.webp", to: "/dessert-platters" },
-  { name: "Pasta Workshops", image: "/pastaworkshop.webp", to: "/pasta-workshops" },
-];
-
-const promises: { title: string; body: string; icon: LucideIcon }[] = [
-  { title: "No Preservatives", body: "Nothing added to make it last longer — just flour, water and vegetables.", icon: Ban },
-  { title: "Real Vegetable Colours", body: "Spinach, beetroot and paprika give our pasta its colour. No dyes.", icon: Leaf },
-  { title: "Made Fresh to Order", body: "Rolled and cut by hand in our kitchen, in small batches, when you order.", icon: Sparkles },
+// The six things we make, shown as tall cards in a sliding row.
+// `photo: false` = logo artwork (shown whole on the tinted card); swap in a portrait photo and set `photo: true` to fill the card.
+const stars: { name: string; image: string; to: string; tint: string; photo?: boolean; badge?: string }[] = [
+  { name: "Fresh Pasta", image: "/freshpasta.webp", to: "/fresh-pasta", tint: "bg-orange-100", badge: "Made to order" },
+  { name: "Dry Pasta", image: "/drypasta.webp", to: "/our-pasta-brand", tint: "bg-amber-100" },
+  { name: "Seasonal Sauces", image: "/seaonal.webp", to: "/seasonal-sauces", tint: "bg-lime-100" },
+  { name: "Cooked Pasta", image: "/cooked.webp", to: "/cooked-pasta", tint: "bg-red-100" },
+  { name: "Dessert Platters", image: "/dessertplatter.webp", to: "/dessert-platters", tint: "bg-rose-100" },
+  { name: "Pasta Workshops", image: "/pastaworkshop.webp", to: "/pasta-workshops", tint: "bg-stone-200" },
 ];
 
 const cookSteps: { text: string; icon: LucideIcon }[] = [
@@ -139,7 +131,7 @@ const RailDots = ({ page, pages, go, label }: { page: number; pages: number; go:
   ) : null;
 
 const Index = () => {
-  const [star, setStar] = useState(0);
+  const starsRail = useRail();
   const notesRail = useRail();
 
   return (
@@ -153,69 +145,60 @@ const Index = () => {
       <HandmadePasta />
 
       {/* ── Our stars ── */}
-      {/* Spotlight index: big names on one side, the logo of the one you point at on the other (phones: plain rows with a small logo) */}
+      {/* A sliding row of tall cards: picture, name, Explore (4 across on desktop, 1½ on phones) */}
       <section aria-labelledby="stars-title" className="px-6 md:px-14 xl:px-20 pt-24 md:pt-32">
-        <div className="max-w-6xl mx-auto grid gap-10 lg:gap-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
-          <div className="min-w-0">
-            <h2
-              id="stars-title"
-              className="text-[2.6rem] md:text-[3.6rem] font-semibold text-stone-900 leading-[1.02]"
-              style={{ fontFamily: "var(--font-display)" }}
+        <div className="max-w-6xl mx-auto">
+          <h2
+            id="stars-title"
+            className="text-[2.6rem] md:text-[3.6rem] font-semibold text-stone-900 leading-[1.02]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Our <span className="text-orange-600">stars.</span>
+          </h2>
+          <div className="relative mt-8 md:mt-10">
+            <RailArrows step={starsRail.step} page={starsRail.page} pages={starsRail.pages} label="stars" />
+            <ul
+              ref={starsRail.ref}
+              className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-6 px-6 md:mx-0 md:px-0 scroll-px-6 md:scroll-px-0"
             >
-              Our <span className="text-orange-600">stars.</span>
-            </h2>
-            <ul className="mt-8 md:mt-10 border-t border-stone-200">
-              {stars.map((s, i) => (
-                <li key={s.name} className="border-b border-stone-200">
-                  <Link
-                    to={s.to}
-                    onMouseEnter={() => setStar(i)}
-                    onFocus={() => setStar(i)}
-                    className={`group flex items-center gap-4 py-3.5 md:py-5 ${focusRing}`}
-                  >
-                    <span aria-hidden="true" className="lg:hidden block w-14 h-14 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-stone-200">
-                      <img src={s.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain scale-[1.4]" />
+              {stars.map((s) => (
+                <li
+                  key={s.name}
+                  className="snap-start shrink-0 basis-[68%] sm:basis-[42%] md:basis-[calc((100%-3rem)/3)] lg:basis-[calc((100%-4.5rem)/4)] min-w-0"
+                >
+                  <Link to={s.to} className={`group flex flex-col items-center rounded-[1.75rem] ${focusRing}`}>
+                    <span className={`relative block w-full aspect-[4/5] overflow-hidden rounded-[1.75rem] ${s.tint}`}>
+                      <img
+                        src={s.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className={`absolute inset-0 w-full h-full motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105 ${
+                          s.photo ? "object-cover" : "object-contain p-4 mix-blend-multiply"
+                        }`}
+                      />
+                      {s.badge && (
+                        <span className="absolute left-3 top-3 rounded-full bg-orange-600 px-3 py-1 text-xs font-semibold text-white whitespace-nowrap">
+                          {s.badge}
+                        </span>
+                      )}
                     </span>
                     <span
-                      className={`min-w-0 text-[1.7rem] md:text-[2.5rem] font-semibold leading-none motion-safe:transition-colors motion-safe:duration-200 ${
-                        i === star ? "lg:text-orange-600" : "lg:text-stone-900"
-                      } text-stone-900 group-hover:text-orange-600`}
+                      className="mt-4 text-center text-xl md:text-2xl font-semibold leading-tight text-stone-900 group-hover:text-orange-700"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
                       {s.name}
                     </span>
-                    {s.badge && (
-                      <span className="hidden sm:inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-800 whitespace-nowrap">
-                        {s.badge}
-                      </span>
-                    )}
-                    <span
-                      aria-hidden="true"
-                      className="ml-auto flex items-center justify-center w-10 h-10 shrink-0 rounded-full border border-stone-300 text-stone-700 motion-safe:transition-colors group-hover:border-orange-600 group-hover:bg-orange-600 group-hover:text-white"
-                    >
-                      <ArrowRight className="w-4 h-4" />
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white motion-safe:transition-colors group-hover:bg-orange-700">
+                      Explore
+                      <ArrowRight className="w-4 h-4 motion-safe:transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Preview: all six logos stacked, only opacity changes, so switching never reflows the page */}
-          <div aria-hidden="true" className="hidden lg:block relative aspect-square overflow-hidden rounded-[2.5rem] bg-white ring-1 ring-stone-200">
-            {stars.map((s, i) => (
-              <img
-                key={s.name}
-                src={s.image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className={`absolute inset-0 w-full h-full object-contain scale-[1.2] motion-safe:transition-opacity motion-safe:duration-300 ${
-                  i === star ? "opacity-100" : "opacity-0"
-                }`}
-              />
-            ))}
-          </div>
+          <RailDots go={starsRail.go} page={starsRail.page} pages={starsRail.pages} label="Stars" />
         </div>
       </section>
 
@@ -227,7 +210,7 @@ const Index = () => {
 
       {/* ── Nutrition per serving, and the slot for featured moments ── */}
       <NutritionFacts />
-      <MomentsSlot />
+      <BestMoments />
 
       {/* ── Making of our pasta: full-bleed band in the picture's own paper colour, so the picture has no edges ── */}
       <section aria-label="How our pasta is made" className="mt-24 md:mt-28 bg-[var(--making-paper)] px-4 md:px-14 xl:px-20 pt-10 md:pt-14 pb-14 md:pb-20">
@@ -253,7 +236,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── What is handmade pasta? + promise cards ── */}
+      {/* ── Why handmade? ── */}
       <section className="px-6 md:px-14 xl:px-20 pt-24 md:pt-28">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 md:gap-14 items-center">
@@ -282,25 +265,6 @@ const Index = () => {
             </figure>
           </div>
 
-          <h2
-            className="mt-20 md:mt-24 text-[2.2rem] md:text-[3rem] font-semibold text-stone-900 leading-[1.02]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Is it good for you? <span className="text-orange-600">Absolutely.</span>
-          </h2>
-          <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {promises.map((p) => (
-              <li key={p.title} className="min-w-0 rounded-3xl border border-orange-200 p-7 md:p-8">
-                <div className="flex items-center gap-4">
-                  <span className="flex items-center justify-center w-16 h-16 rounded-full bg-orange-50 text-orange-600 shrink-0">
-                    <p.icon className="w-7 h-7" strokeWidth={1.6} />
-                  </span>
-                  <h3 className="text-lg font-semibold text-stone-900 leading-snug">{p.title}</h3>
-                </div>
-                <p className="mt-5 text-stone-600 leading-relaxed">{p.body}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
